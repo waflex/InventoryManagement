@@ -18,7 +18,15 @@ router.post("/testing123", async(req, res) => {
         numero: 0
     };
     console.log(NuevoProducto);
-    await pool.query('INSERT INTO `trash` set ?', [NuevoProducto]);
+    try {
+        await pool.query('INSERT INTO `trash` set ?', [NuevoProducto]);
+        req.flash('success', 'Registro agregado');
+        res.redirect('/Pruebas');
+    } catch (err) {
+        console.error('Error inserting into trash:', err);
+        req.flash('error', 'No se pudo agregar el registro');
+        res.redirect('/Pruebas');
+    }
 
     res.redirect('testing123');
 });

@@ -106,9 +106,15 @@ router.post("/Agregar", async(req, res) => {
         Func_Agrega: req.user.ID
 
     };
-    await pool.query('INSERT INTO `productos` set ?', [NuevoProducto]);
-    req.flash('success', 'Producto Guardado Correctamente');
-    res.redirect("/Inventario");
+    try {
+        await pool.query('INSERT INTO `productos` set ?', [NuevoProducto]);
+        req.flash('success', 'Producto Guardado Correctamente');
+        res.redirect("/Inventario");
+    } catch (err) {
+        console.error('Error inserting producto:', err);
+        req.flash('error', 'No se pudo guardar el producto');
+        res.redirect('/Inventario/Agregar');
+    }
 });
 
 
@@ -144,9 +150,15 @@ router.post("/Modificar/:Id_Producto", async(req, res) => {
         Cant_Nueva: Stock_Actual,
         Id_Usuario: req.user.ID
     };
-    await pool.query('INSERT INTO modificaciones_productos set ?', respaldo);
-    req.flash('success', 'Producto Modificado Correctamente');
-    res.redirect("/Inventario");
+    try {
+        await pool.query('INSERT INTO modificaciones_productos set ?', respaldo);
+        req.flash('success', 'Producto Modificado Correctamente');
+        res.redirect("/Inventario");
+    } catch (err) {
+        console.error('Error inserting modificaciones_productos:', err);
+        req.flash('error', 'No se pudo guardar el respaldo de modificación');
+        res.redirect('/Inventario');
+    }
 });
 
 //Eliminacion de Productos

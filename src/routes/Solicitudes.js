@@ -149,24 +149,30 @@ router.get("/Estado", isLoggedIn, isEmpty, (req, res) => {
 });
 
 router.post("/EnviarSolicitud", async(req, res) => {
-    var prods = JSON.stringify(req.session.cart.items, null, "\t");
-    var last = await pool.query('SELECT * FROM `solicitudes` ORDER BY `F_Solicitud` DESC LIMIT 1;');
-    var id = await ids.mkIdSol(last);
-    const solicitud = {
-        Id_Solicitud: id,
-        Id_Usuario: req.user.ID,
-        PSolicitados: prods,
-        Estado: "En Proceso",
-        Id_Usuario_Entrega: null,
-        Observacion: null,
-        PrEntregados: null,
-    };
-    await pool.query("INSERT INTO `solicitudes` set ?", [solicitud]);
-    req.session.cart = null;
-    req.session.productos = false;
-    req.session.CantidadTotal = null;
-    req.flash("success", "Solicitud Generada");
-    res.redirect("../../Solicitudes");
+    try {
+        var prods = JSON.stringify(req.session.cart.items, null, "\t");
+        var last = await pool.query('SELECT * FROM `solicitudes` ORDER BY `F_Solicitud` DESC LIMIT 1;');
+        var id = await ids.mkIdSol(last);
+        const solicitud = {
+            Id_Solicitud: id,
+            Id_Usuario: req.user.ID,
+            PSolicitados: prods,
+            Estado: "En Proceso",
+            Id_Usuario_Entrega: null,
+            Observacion: null,
+            PrEntregados: null,
+        };
+        await pool.query("INSERT INTO `solicitudes` set ?", [solicitud]);
+        req.session.cart = null;
+        req.session.productos = false;
+        req.session.CantidadTotal = null;
+        req.flash("success", "Solicitud Generada");
+        res.redirect("../../Solicitudes");
+    } catch (err) {
+        console.error('Error inserting solicitud:', err);
+        req.flash('error', 'Ocurrió un error al generar la solicitud. Intente nuevamente.');
+        return res.redirect('../../Solicitudes');
+    }
 });
 
 router.get("/Informacion/:ID", isLoggedIn, async(req, res) => {
@@ -180,10 +186,16 @@ router.get("/Informacion/:ID", isLoggedIn, async(req, res) => {
         Observacion: null,
         PrEntregados: null,
     };
-    await pool.query("INSERT INTO `solicitudes` set ?", [solicitud]);
-    req.session.cart = null;
-    req.flash("success", "Solicitud Enviada");
-    res.redirect("../../Solicitudes");
+    try {
+        await pool.query("INSERT INTO `solicitudes` set ?", [solicitud]);
+        req.session.cart = null;
+        req.flash("success", "Solicitud Enviada");
+        res.redirect("../../Solicitudes");
+    } catch (err) {
+        console.error('Error inserting solicitud (Informacion):', err);
+        req.flash('error', 'Ocurrió un error al enviar la solicitud');
+        res.redirect('../../Solicitudes');
+    }
 });
 
 router.get("/MisSolicitudes", isLoggedIn, async(req, res) => {

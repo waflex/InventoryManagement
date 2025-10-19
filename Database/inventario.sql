@@ -17,6 +17,8 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
+SET FOREIGN_KEY_CHECKS=0;
+
 --
 -- Base de datos: `inventario`
 --
@@ -27,6 +29,7 @@ SET time_zone = "+00:00";
 -- Estructura de tabla para la tabla `modificaciones_productos`
 --
 
+DROP TABLE IF EXISTS `modificaciones_productos`;
 CREATE TABLE `modificaciones_productos` (
   `Id_Producto` varchar(20) NOT NULL,
   `Cant_Previa` int(4) NOT NULL,
@@ -51,6 +54,7 @@ INSERT INTO `modificaciones_productos` (`Id_Producto`, `Cant_Previa`, `Cant_Nuev
 -- Estructura de tabla para la tabla `mod_usuarios`
 --
 
+DROP TABLE IF EXISTS `mod_usuarios`;
 CREATE TABLE `mod_usuarios` (
   `Id_Usuario` varchar(15) NOT NULL,
   `Psw` varchar(24) NOT NULL,
@@ -66,6 +70,7 @@ CREATE TABLE `mod_usuarios` (
 -- Estructura de tabla para la tabla `productos`
 --
 
+DROP TABLE IF EXISTS `productos`;
 CREATE TABLE `productos` (
   `Id_Producto` varchar(20) NOT NULL,
   `N_Producto` varchar(50) NOT NULL,
@@ -103,6 +108,7 @@ INSERT INTO `productos` (`Id_Producto`, `N_Producto`, `Stock_Actual`, `Stock_Min
 -- Estructura de tabla para la tabla `sessions`
 --
 
+DROP TABLE IF EXISTS `sessions`;
 CREATE TABLE `sessions` (
   `session_id` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
   `expires` int(11) UNSIGNED NOT NULL,
@@ -122,6 +128,7 @@ INSERT INTO `sessions` (`session_id`, `expires`, `data`) VALUES
 -- Estructura de tabla para la tabla `solicitudes`
 --
 
+DROP TABLE IF EXISTS `solicitudes`;
 CREATE TABLE `solicitudes` (
   `Id_Solicitud` varchar(10) NOT NULL,
   `Id_Usuario` varchar(15) NOT NULL,
@@ -155,6 +162,7 @@ INSERT INTO `solicitudes` (`Id_Solicitud`, `Id_Usuario`, `PSolicitados`, `Estado
 -- Estructura de tabla para la tabla `trash`
 --
 
+DROP TABLE IF EXISTS `trash`;
 CREATE TABLE `trash` (
   `id` varchar(11) NOT NULL,
   `fecha` timestamp NOT NULL DEFAULT current_timestamp(),
@@ -175,6 +183,7 @@ INSERT INTO `trash` (`id`, `fecha`, `numero`) VALUES
 -- Estructura de tabla para la tabla `users`
 --
 
+DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
   `ID` varchar(15) NOT NULL,
   `Nom_usu` varchar(50) NOT NULL,
@@ -279,6 +288,8 @@ ALTER TABLE `productos`
 ALTER TABLE `solicitudes`
   ADD CONSTRAINT `solicitudes_ibfk_2` FOREIGN KEY (`Id_Usuario`) REFERENCES `users` (`ID`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `solicitudes_ibfk_3` FOREIGN KEY (`Id_Usuario_Entrega`) REFERENCES `users` (`ID`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+SET FOREIGN_KEY_CHECKS=1;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

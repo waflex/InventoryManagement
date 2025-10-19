@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require("express");
 const morgan = require("morgan");
 const { create } = require("express-handlebars");
@@ -5,8 +6,7 @@ const path = require("path");
 const { urlencoded } = require("express");
 const flash = require("connect-flash");
 const esession = require('express-session');
-const MySQLStore = require('express-mysql-session');
-const { database } = require("./keys");
+const MySQLStore = require('express-mysql-session')(esession);
 const passport = require('passport');
 
 //Inicializacion
@@ -36,11 +36,19 @@ y lograr crear el motor de forma personalizada y no lo que viene por defecto asi
 
 
 //Middelware
+const sessionStoreOptions = {
+    host: process.env.DB_HOST || 'localhost',
+    port: parseInt(process.env.DB_PORT || '3306', 10),
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'inventario'
+};
+
 app.use(esession({
-    secret: 'DevNotCooked_(JRT)',
+    secret: process.env.SESSION_SECRET || 'DevNotCooked_(JRT)',
     resave: false,
     saveUninitialized: false,
-    store: new MySQLStore(database),
+    store: new MySQLStore(sessionStoreOptions),
 }));
 app.use(flash());
 app.use(morgan("dev"));

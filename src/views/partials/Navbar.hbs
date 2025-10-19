@@ -1,9 +1,12 @@
-<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #3647E8;">
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm bg-primary">
     <div class="container text-uppercase">
-        <a class="navbar-brand mt-2" href="/">
-            <img src="../../img/IPVC2021_vertical blanco.png" alt="LOGO" width="60" height="35"
-                class="d-inline-block align-text-top">
-            Sistema Inventario IPVC La Serena
+        <a class="navbar-brand mt-2 d-flex align-items-center" href="/" aria-label="Inicio">
+            <img src="/img/IPVC2021_vertical blanco.png" alt="LOGO" width="60" height="35"
+                class="d-inline-block align-text-top me-2">
+            <div class="brand-text d-flex flex-column align-items-start">
+                <span class="fw-bold">Sistema Inventario</span>
+                <small class="text-light" style="font-size:.75rem;">IPVC La Serena</small>
+            </div>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
             aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
@@ -24,7 +27,7 @@
                         {{/if}}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink"
-                        style="background-color: #3647E8;">
+                        >
                         <li><a class="dropdown-item" href="../../Solicitudes/">Crear/Agregar Solicitud</a></li>
                         {{#if productos}}
                         <li><a class="dropdown-item" href="../../Solicitudes/Estado">Ver Solicitud</a></li>
@@ -40,7 +43,7 @@
                         Menus
                     </a>
                     <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink"
-                        style="background-color: #3647E8;">
+                        >
                         <li><a class="dropdown-item" href="../../Inventario?p=1">Listado</a></li>
                         <li><a class="dropdown-item" href="../../Inventario/Agregar">Agregar Productos</a></li>
                         <li>
@@ -57,7 +60,7 @@
                         Acciones
                     </a>
                     <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink"
-                        style="background-color: #3647E8;">
+                        >
                         <li><a class="dropdown-item" href="/Perfil">Perfil</a></li>
                         <li><a class="dropdown-item" href="/Logout">Cerrar Sesión</a></li>
                     </ul>
@@ -73,7 +76,7 @@
                         {{/if}}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink"
-                        style="background-color: #3647E8;">
+                        >
                         <li><a class="dropdown-item" href="../../Solicitudes/SolicitudesGenerales">Solicitudes
                                 Generales</a></li>
                     </ul>
@@ -84,7 +87,7 @@
                         Menus
                     </a>
                     <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink"
-                        style="background-color: #3647E8;">
+                        >
                         <li><a class="dropdown-item" href="../../Inventario">Listado</a></li>
                         <li><a class="dropdown-item" href="../../Inventario/Agregar">Agregar Productos</a></li>
                     </ul>
@@ -95,7 +98,7 @@
                         Acciones
                     </a>
                     <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink"
-                        style="background-color: #3647E8;">
+                        >
                         <li><a class="dropdown-item" href="/Perfil">Perfil</a></li>
                         <li><a class="dropdown-item" href="/Logout">Cerrar Sesión</a></li>
                     </ul>
@@ -109,7 +112,7 @@
                         {{/if}}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink"
-                        style="background-color: #3647E8;">
+                        >
                         <li><a class="dropdown-item" href="../../Solicitudes/">Crear/Agregar Solicitud</a></li>
                         {{#if productos}}
                         <li><a class="dropdown-item" href="../../Solicitudes/Estado">Ver Solicitud<span
@@ -124,16 +127,17 @@
                         Acciones
                     </a>
                     <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink"
-                        style="background-color: #3647E8;">
+                        >
                         <li><a class="dropdown-item" href="/Perfil">Perfil</a></li>
                         <li><a class="dropdown-item" href="/Logout">Cerrar Sesión</a></li>
                     </ul>
                 </li>
                 {{/if}}
-                {{else}}
-                <li><a class="nav-link Text-White" href="/login"
-                        style="color: aliceblue; background-color: #3647E8;">Iniciar Sesión</a></li>
-                {{/if}}
+                                {{else}}
+                                <li class="nav-item">
+                                    <a class="nav-link btn btn-outline-light btn-sm px-3" href="/login">Iniciar Sesión</a>
+                                </li>
+                                {{/if}}
             </ul>
         </div>
     </div>
