@@ -14,12 +14,12 @@ El entorno demo en la rama de desarrollo conserva Express, Handlebars y MySQL, c
 
 ## Prueba local
 
-Node.js 22+:
+Node.js 22+ y Corepack (pnpm 11.25.0 fijado en package.json). Las instalaciones usan un lockfile congelado y no ejecutan scripts de terceros:
 
 ```bash
-npm ci --prefix demo
-npm run test:demo
-DEMO_MEMORY=1 npm run demo
+corepack pnpm --dir demo install --frozen-lockfile --ignore-scripts
+corepack pnpm --dir demo test
+DEMO_MEMORY=1 corepack pnpm --dir demo start
 ```
 
 Abre http://localhost:4000. El modo memoria es exclusivamente local y nunca se permite en producción.

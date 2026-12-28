@@ -114,5 +114,3 @@ testcon.js
 
 # Runtime de la demo, nunca versionar secretos
 .demo.env
-
-!demo/package-lock.json
