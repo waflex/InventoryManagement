@@ -34,7 +34,7 @@ cd inventory-demo
 bash deploy-demo.sh --nginx
 ```
 
-El script genera un archivo **.demo.env** local con secretos aleatorios, inicia MySQL y Express en una red privada con volumen dedicado y publica el servicio únicamente en `127.0.0.1:4015`. Puedes cambiar DEMO_PORT antes de arrancar si está ocupado. No publica MySQL ni usa los respaldos del proyecto original.
+El script genera un archivo **.demo.env** local con secretos aleatorios, inicia MySQL y Express en una red privada con volumen dedicado y publica el servicio únicamente en `127.0.0.1:4015`. Puedes cambiar DEMO_PORT antes de arrancar si está ocupado. No publica MySQL ni usa los respaldos del proyecto original. El script inicia primero MySQL, obtiene únicamente su certificado CA público a través de Docker y monta esa CA en el contenedor de la aplicación para validar y cifrar la conexión. No utiliza recuperación insegura de claves RSA.
 
 ### Nginx: ruta del portafolio
 

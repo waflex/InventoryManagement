@@ -28,9 +28,17 @@ services:
       DB_NAME: inventory_demo
       DB_USER: inventory_demo
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      DB_SSL_CA: /run/inventory/mysql-ca.pem
       SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET}
       PORT: 4000
       BASE_PATH: /inventario
+    volumes:
+      - type: bind
+        source: ./.demo-certs/mysql-ca.pem
+        target: /run/inventory/mysql-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
     ports:
       - "127.0.0.1:${DEMO_PORT:-4015}:4000"
     depends_on:
