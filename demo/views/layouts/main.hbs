@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>{{title}} · Bodega</title><link rel="stylesheet" href="{{@root.basePath}}/assets/app.css"></head>
+<body><a class="skip" href="#main">Saltar al contenido</a><div class="shell"><aside class="side">
+<a class="brand" href="{{@root.basePath}}/"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><path d="M3 12 20 3 37 12v17L20 38 3 29Z" stroke="currentColor" stroke-width="2"/><path d="m3 12 17 9 17-9M20 21v17M11 8l18 9" stroke="currentColor" stroke-width="2"/></svg><span>BODEGA<small>Gestión de insumos</small></span></a>
+<p class="side-label">ESPACIO DE TRABAJO</p><nav aria-label="Navegación principal">
+<a href="{{@root.basePath}}/" {{#if (eq nav 'dashboard')}}aria-current="page"{{/if}}>Resumen</a><a href="{{@root.basePath}}/catalog" {{#if (eq nav 'catalog')}}aria-current="page"{{/if}}>Inventario</a>
+{{#if isRequester}}<a href="{{@root.basePath}}/cart" {{#if (eq nav 'cart')}}aria-current="page"{{/if}}>Borrador <span class="nav-count">{{cartSize}}</span></a>{{/if}}
+<a href="{{@root.basePath}}/requests" {{#if (eq nav 'requests')}}aria-current="page"{{/if}}>{{#if isRequester}}Mis solicitudes{{else}}Solicitudes{{/if}}</a>
+<a href="{{@root.basePath}}/notifications" {{#if (eq nav 'notifications')}}aria-current="page"{{/if}}>Notificaciones</a>
+{{#if isAdmin}}<a href="{{@root.basePath}}/movements" {{#if (eq nav 'movements')}}aria-current="page"{{/if}}>Movimientos</a>{{/if}}</nav>
+<div class="side-bottom"><span class="demo-dot"></span> DEMOSTRACIÓN<br><small>Datos ficticios · Espacio privado</small></div></aside>
+<main id="main"><header class="topbar"><div><span class="crumb">Bodega / </span>{{title}}</div><div class="role-switch"><span>{{actor}}</span><a class="button secondary" href="{{@root.basePath}}/login">Cambiar perfil</a></div></header>
+<div class="content"><div class="workspace-caption">SEDE DEMOSTRACIÓN <span> / </span> {{roleName}}</div>{{#if flash}}<div class="flash" role="status">{{flash}}</div>{{/if}}{{{body}}}</div>
+<footer><span>Inventario interno · Demo de portafolio</span><form method="post" action="{{@root.basePath}}/reset"><input type="hidden" name="csrf" value="{{csrf}}"><button class="link" type="submit">Restablecer datos de ejemplo</button></form></footer>
+</main></div></body></html>

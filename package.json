@@ -1,34 +1,36 @@
 {
-    "name": "inventario",
-    "version": "1.0.0",
-    "description": "Sistema Inventario en Node.js",
-    "main": "index.js",
-    "engines": {
-        "node": ">=22.14.0"
-    },
-    "scripts": {
-        "dev": "nodemon src/index.js",
-        "test": "testcon.js"
-    },
-    "author": "DevNotCooked_(JRT)",
-    "license": "ISC",
-    "dependencies": {
-        "bcryptjs": "^2.4.3",
-        "connect-flash": "^0.1.1",
-        "dotenv": "^17.2.3",
-        "express": "^4.17.2",
-        "express-handlebars": "^6.0.2",
-        "express-mysql-session": "^2.1.7",
-        "express-session": "^1.17.2",
-        "express-validator": "^6.14.0",
-        "handlebars-paginate": "^0.1.0",
-        "morgan": "^1.10.0",
-        "mysql2": "^2.3.3",
-        "passport": "^0.5.2",
-        "passport-local": "^1.0.0",
-        "timeago.js": "^4.0.2"
-    },
-    "devDependencies": {
-        "nodemon": "^2.0.15"
-    }
+  "name": "inventario",
+  "version": "1.0.0",
+  "description": "Sistema Inventario en Node.js",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "test": "testcon.js",
+    "demo": "node demo/app.js",
+    "test:demo": "node --test demo/test/*.test.js"
+  },
+  "author": "DevNotCooked_(JRT)",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-flash": "^0.1.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.17.2",
+    "express-handlebars": "^6.0.2",
+    "express-mysql-session": "^2.1.7",
+    "express-session": "^1.17.2",
+    "express-validator": "^6.14.0",
+    "handlebars-paginate": "^0.1.0",
+    "morgan": "^1.10.0",
+    "mysql2": "^2.3.3",
+    "passport": "^0.5.2",
+    "passport-local": "^1.0.0",
+    "timeago.js": "^4.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.15"
+  }
 }

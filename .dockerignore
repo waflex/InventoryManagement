@@ -6,3 +6,5 @@ Database/*.xlsx
 README.md
 .env
 *.log
+.demo.env
+**/node_modules
